@@ -17,4 +17,11 @@ jobs:
         dotnet-version: 10.0.x
 
     - name: Run main.cs
-      run: dotnet run main.cs
+      run: dotnet run -c Release main.cs
+
+    - name: Upload some of the PDF Artifacts
+      uses: actions/upload-artifact@v5
+      with:
+        name: Generated-PDF
+        path: output/document*01.pdf
+

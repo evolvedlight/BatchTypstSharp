@@ -29,7 +29,7 @@ Directory.CreateDirectory("output");
 
 var mockData = GetMockData().ToList();
 var sw = Stopwatch.StartNew();
-foreach (var person in mockData.Take(1))
+foreach (var person in mockData)
 {
     compiler.SetSysInputs(new Dictionary<string, string>
     {
