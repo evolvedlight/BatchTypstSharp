@@ -23,5 +23,5 @@ jobs:
       uses: actions/upload-artifact@v5
       with:
         name: Generated-PDF
-        path: output/document*01.pdf
+        path: output/output*25.pdf
 
