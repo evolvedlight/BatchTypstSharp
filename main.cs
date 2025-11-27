@@ -3,9 +3,10 @@
 #:package typstsharp@0.0.8
 #:package Sep@0.12.0
 
-using typstsharp;
-using System.Text.Json;
 using nietras.SeparatedValues;
+using typstsharp;
+using System.Diagnostics;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 IEnumerable<PersonBalance> GetMockData()
@@ -26,8 +27,8 @@ IEnumerable<PersonBalance> GetMockData()
 var compiler = TypstCompiler.FromFile("template/invoice.typ");
 Directory.CreateDirectory("output");
 
-var mockData = GetMockData();
-
+var mockData = GetMockData().ToList();
+var sw = Stopwatch.StartNew();
 foreach (var person in mockData.Take(1))
 {
     compiler.SetSysInputs(new Dictionary<string, string>
@@ -36,14 +37,14 @@ foreach (var person in mockData.Take(1))
     });
 
     var result = compiler.Compile();
-
     var file = result.Buffers[0];
     await File.WriteAllBytesAsync($"output/output{person.Id}.pdf", file);
-    Console.WriteLine($"PDF generated: output{person.Id}.pdf");
 }
+var elapsed = sw.Elapsed;
+Console.WriteLine($"Elapsed time: {elapsed.TotalSeconds} seconds, meaning {elapsed.TotalMilliseconds / mockData.Count()}ms per document.");
 
 record PersonBalance(int Id, string FirstName, string LastName, string Email, decimal Balance);
 
-[JsonSourceGenerationOptions(WriteIndented = true)]
+[JsonSourceGenerationOptions(WriteIndented = false)]
 [JsonSerializable(typeof(PersonBalance))]
 internal partial class SourceGenerationContext : JsonSerializerContext { }
